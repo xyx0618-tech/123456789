@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 王子的遊戲基地</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.14), transparent 45%),
+        linear-gradient(180deg, #070b14 0%, #0f172a 100%);
+      background-attachment: fixed;
+    }
+
+    .title-gradient {
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .game-card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .game-card.rps:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 20px 40px -10px rgba(56, 189, 248, 0.25);
+    }
+
+    .game-card.dice:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 158, 11, 0.7);
+      box-shadow: 0 20px 40px -10px rgba(245, 158, 11, 0.25);
+    }
+
+    .play-btn {
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .play-btn:hover {
+      filter: brightness(1.1);
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body class="text-slate-100 flex flex-col items-center justify-center px-4 py-10 sm:py-16 overflow-x-hidden">
+
+  <div class="w-full max-w-4xl mx-auto">
+    <!-- Hero Header -->
+    <header class="text-center mb-10 sm:mb-12">
+      <!-- Pulsing Online Status Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs sm:text-sm font-bold tracking-wide mb-5 shadow-lg shadow-emerald-500/10">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        ONLINE ARCADE｜遊戲大廳連線中
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-wide mb-4 title-gradient">
+        🎮 王子的遊戲基地
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-lg max-w-xl mx-auto leading-relaxed">
+        歡迎來到我的專屬電玩大廳！這裡收錄了由 Python 課堂作業改裝升級的互動式網頁小遊戲，點擊卡片立即開始挑戰。
+      </p>
+    </header>
+
+    <!-- Game Cards Grid -->
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+      <!-- Card 1: 猜拳終極大對決 -->
+      <article class="game-card rps rounded-3xl border border-slate-700/70 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-40 h-40 bg-sky-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-3xl shadow-inner">
+              ✊
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-extrabold tracking-wide">
+              STAGE 01｜作業 3
+            </span>
+          </div>
+
+          <h2 class="text-2xl font-extrabold text-white mb-2.5">
+            猜拳終極大對決
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+            挑選你的冒險者名字與專屬神兵裝備（包含神秘代碼 6767），與電腦魔王展開經典的剪刀、石頭、布大對決！
+          </p>
+
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400 mb-6">
+            <li class="flex items-center gap-2">
+              <span class="text-sky-400">▸</span> 支援 3 勝 / 5 勝賽制自由切換
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-sky-400">▸</span> 即時對戰紀錄與趣味專屬稱號
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-sky-400">▸</span> 自訂裝備與防呆提示機制
+            </li>
+          </ul>
+        </div>
+
+        <a
+          href="rps.html"
+          class="play-btn relative z-10 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-base shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2"
+        >
+          ▶ 開始遊玩
+        </a>
+      </article>
+
+      <!-- Card 2: 擲雙骰子大對決 -->
+      <article class="game-card dice rounded-3xl border border-slate-700/70 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-3xl shadow-inner">
+              🎲
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold tracking-wide">
+              STAGE 02｜作業 4
+            </span>
+          </div>
+
+          <h2 class="text-2xl font-extrabold text-white mb-2.5">
+            擲雙骰子大對決
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+            每回合與電腦各擲出兩顆幸運骰子比拚總點數，若擲出兩顆相同點數更能觸發「豹子通殺」直接秒殺對手！
+          </p>
+
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400 mb-6">
+            <li class="flex items-center gap-2">
+              <span class="text-amber-400">▸</span> 豹子火焰特效與立體點數滾動動畫
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-amber-400">▸</span> 先獲得 3 勝即成為雙骰大師
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-amber-400">▸</span> 完整保留 Python 終端機戰鬥日誌
+            </li>
+          </ul>
+        </div>
+
+        <a
+          href="dice.html"
+          class="play-btn relative z-10 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-black text-base shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2"
+        >
+          ▶ 開始遊玩
+        </a>
+      </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs sm:text-sm text-slate-500 pt-4 border-t border-slate-800/70">
+      Built with HTML / CSS / JavaScript｜GitHub Pages 遊戲作品集
+    </footer>
+  </div>
+
+</body>
+</html>
